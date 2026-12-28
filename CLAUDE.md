@@ -1,21 +1,28 @@
-# <Nombre del proyecto>
+# Periódico (aplicación)
 
 > Normas comunes de los proyectos personales: leer antes el CLAUDE.md de salvagzpr/ops (privado). Si hay conflicto, prevalecen las de este archivo.
 
-<Una o dos frases: qué es y para qué sirve.>
+Quiosco español por el que moverse: prensa apilada en las baldas, vídeos en un televisor de bar y música y pódcast en un transistor.
 
-- Publicado en: <dirección, o «sin publicar»>
-- Datos: <hoja privada, o «no guarda datos»>
-- Visibilidad: <privado, o público y por qué>
+- Publicado en: https://salvagzpr.github.io/periodico/
+- Datos: hoja privada y script de Google, descritos en `salvagzpr/widget-noticias` (privado). Aquí no hay datos.
+- Visibilidad: público, porque GitHub Pages gratuito lo exige. Solo código e imágenes propias.
 
 ## Normas propias
-- <Lo que no se puede romper en este proyecto y por qué.>
-- Tras cada cambio medianamente significativo, actualizar los `.md` afectados y subirlos en el mismo turno, sin esperar a que se pida.
-- Un tema por archivo, menos de 200 líneas y a ser posible menos de 80. Todo `.md` nuevo se añade a este índice.
+1. Nunca subir la dirección del script, la clave del enlace personal, los canales ni los artistas de Salvador.
+2. El script se cambia y se versiona en `widget-noticias`. Primero el script y después la página.
+3. Solo titular, entradilla breve, imagen enlazada y enlace. No copiar artículos ni saltarse suscripciones.
+4. Mantener el aspecto realista del quiosco (`docs/diseno.md`). Sin logotipos: los nombres de los medios van en letra genérica.
+5. Al cambiar un archivo ya publicado, subir su `?v=` en `index.html`, `app.js` y `sw.js`, y el número de `V` en `sw.js`.
+6. No eliminar funciones que ya sirven sin una razón escrita en `docs/decisiones.md`.
+7. Cada versión, arriba de `NOVEDADES.md`: `## DD/MM/AAAA · Título` y una lista breve en lenguaje de uso.
+8. Tras cada cambio medianamente significativo, actualizar los `.md` afectados en el mismo turno. Un tema por archivo, a ser posible menos de 80 líneas.
 
 ## Índice
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
 - `docs/funcionamiento.md`: qué hace y cómo está hecho.
+- `docs/diseno.md`: idea visual y cómo se generan las imágenes.
 - `docs/decisiones.md`: decisiones y descartes, con su motivo.
 - `docs/aprendizajes.md`: errores resueltos, límites y trucos.
 - `docs/pruebas.md`: cómo probar antes de publicar.
+- `LICENCIAS.md`: tipografías e imágenes.

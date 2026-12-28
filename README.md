@@ -1,8 +1,7 @@
-# <Nombre del proyecto>
+# Periódico
 
-<Qué es, en una frase.>
+Un quiosco español en el que curiosear la prensa del día, los vídeos y la música.
 
-Para Claude: empezar por [CLAUDE.md](CLAUDE.md).
+Aplicación web: https://salvagzpr.github.io/periodico/. Es de uso personal y necesita un enlace privado para mostrar contenido.
 
-<!-- Al crear un proyecto con esta plantilla: 1) leer CLAUDE.md de salvagzpr/ops; 2) completar lo que va entre < >;
-3) borrar los .md que no se usen, también del índice; 4) añadir la fila en docs/inventario.md de ops; 5) borrar este comentario. -->
+Para Claude: empezar por `CLAUDE.md`.
