@@ -6,4 +6,4 @@
 4. Tras publicar, abrir la dirección real con el enlace personal.
 
 ## Última comprobación
-28/12/2026: puntos 1 a 3 en un navegador automatizado de escritorio que simula un móvil. En un teléfono real, pendiente.
+28/12/2026: puntos 1 a 3 en un navegador automatizado que simula un móvil, y punto 4 en Chrome de escritorio con datos reales (30 periódicos, 26 de 26 fotografías, vídeos y carátulas). La escritura en la hoja respondió bien con un cambio neutro. En un teléfono real, pendiente.
