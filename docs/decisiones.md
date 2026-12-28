@@ -33,3 +33,8 @@
 - **Reproducir dentro de la aplicación:** Salvador pidió que lleve a Spotify y YouTube.
 - **Logotipos de los medios:** son marcas. Se usa el nombre con letra genérica.
 - **Listas personales de Spotify con su contenido:** solo se enlazan; sus canciones no son accesibles sin su API.
+
+## 28/12/2026: vídeos en YouTube Morphe
+- Los enlaces normales van a la aplicación que Android tenga asociada, o al navegador. Para elegir la modificada se usa un enlace `intent:` con su identificador, `app.morphe.android.youtube` (comprobado en el código de Morphe). Si no está instalada, se abre la dirección normal.
+- Solo en Android; en el ordenador nada cambia. El widget tampoco: sigue con la dirección normal.
+- Los episodios de Spotify los localiza el script de `widget-noticias` con el permiso que ya tenía.
