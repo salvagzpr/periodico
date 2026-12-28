@@ -167,4 +167,7 @@ else:
     SITIO['radio'] = [radio(Matrix.Identity(4))]; mundo((.5, .55, .65), .7); area(-.8, -1.1, 1.0, .7, .5, 34, (1, .9, .75), (0, 0, 0)); area(1.0, -1.3, .4, .5, .9, 14, (.8, .88, 1), (0, 0, 0))
     cam = camara((0, -2.6, .17), (0, 0, .062), 36 / .43 * 2.6, ANCHO, round(ANCHO * .98))
 bpy.context.view_layer.update(); json.dump({k: [cuad(cam, q) for q in v] for k, v in SITIO.items()}, open(AQUI + '/' + QUE + '.json', 'w'))
-S.render.image_settings.file_format = 'PNG'; S.render.filepath = AQUI + '/salida/' + QUE + '-' + LUZ + '.png'; S.render.threads_mode = 'AUTO'; bpy.ops.render.render(write_still=True)
+S.render.image_settings.file_format = 'PNG'; CERCA = len(sys.argv) > 5
+if CERCA:   # solo las baldas de prensa, para verlas de cerca: franja del 57 % al 92 % de la altura
+    S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = 0, 1, .08, .43
+S.render.filepath = AQUI + '/salida/' + QUE + ('-cerca-' if CERCA else '-') + LUZ + '.png'; S.render.threads_mode = 'AUTO'; bpy.ops.render.render(write_still=True)

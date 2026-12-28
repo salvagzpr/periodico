@@ -9,7 +9,7 @@ red = lambda q: [[round(c, 3) for c in p] for p in q]
 E = {a: [red(q) for q in k[a]] for a in ('papel', 'rail', 'disco', 'peli', 'tele', 'radio')}
 E['teleSola'], E['radioSola'] = red(t['tele'][0]), red(r['radio'][0])
 json.dump(E, open('escena.json', 'w'), separators=(',', ':'))
-for n, o in (('kiosco-dia',) * 2, ('kiosco-tarde',) * 2, ('kiosco-noche',) * 2, ('tele-dia', 'tele'), ('radio-dia', 'radio')):
+for n, o in (*(('kiosco-' + c + l,) * 2 for c in ('', 'cerca-') for l in ('dia', 'tarde', 'noche')), ('tele-dia', 'tele'), ('radio-dia', 'radio')):
     cv2.imwrite(f'img/{o}.webp', lee(n), [cv2.IMWRITE_WEBP_QUALITY, 82])
 
 def frente(im, q, w, h, m):
