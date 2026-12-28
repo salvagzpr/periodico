@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 a{color:inherit}:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
 #calle{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#calle.arrastra{cursor:grabbing}
 #mundo{position:absolute;left:0;top:0;width:1200px;height:912px;transform-origin:0 0;isolation:isolate}#calle.mueve #mundo{will-change:transform}
-#fondos,#capa,#brillo{position:absolute;inset:0}#fondos img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.4s;pointer-events:none}#fondos img.ve{opacity:1}
+#fondos,#capa,#brillo{position:absolute;inset:0}#fondos img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.4s;pointer-events:none}#fondos img.ve{opacity:1}#fondos img.cerca{top:57%;height:35%;transition-duration:.5s;-webkit-mask:linear-gradient(#0000,#000 3%,#000 97%,#0000);mask:linear-gradient(#0000,#000 3%,#000 97%,#0000)}
 #brillo{pointer-events:none;mix-blend-mode:screen}
 .q{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
 /* Portadas sobre los montones: la tinta se multiplica sobre el papel iluminado de la imagen */
@@ -77,3 +77,14 @@ dialog{border:0;padding:0;max-width:none;max-height:none;color:inherit}dialog::b
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 .disco .sin{display:grid;place-items:center;width:100%;height:100%;padding:14px;background:#7b2d26;color:#f4efe2;font:400 25px/1.05 Abril;text-align:center}
+
+.disco .sin{padding:12px;align-content:center;gap:9px;font:400 21px/1.08 Oswald;overflow:hidden}.disco .sin small{display:block;font:400 15px/1 Franklin;opacity:.85;border-bottom:2px solid #fff6;padding-bottom:7px;width:100%}
+#asa{position:fixed;right:0;top:44%;z-index:4;width:38px;height:128px;padding:0;background:repeating-linear-gradient(91deg,#0002 0 1px,#0000 1px 5px),linear-gradient(90deg,#8a5a2c,#6b421d 70%,#432810);box-shadow:-4px 5px 11px #000a,inset 1px 1px 0 #d9a25f88,inset 0 -2px 3px #0007;clip-path:polygon(0 5%,100% 0,100% 100%,0 95%)}#asa span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;font:700 22px/38px Mano;color:#ffeec9;text-shadow:0 -1px 1px #0009}#asa::after{content:"";position:absolute;left:5px;top:50%;width:5px;height:30px;margin-top:-15px;background:linear-gradient(90deg,#f5da8c,#a87a22);box-shadow:0 1px 2px #000a}
+#mio{width:min(94vw,860px);height:100dvh;margin:0 0 0 auto;background:none}#mio[open]{animation:cajon .42s cubic-bezier(.2,.8,.25,1)}@keyframes cajon{from{transform:translateX(100%)}}
+.cajonera{height:100%;overflow:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom)) 22px;color:#fbeed3;background:repeating-linear-gradient(89.4deg,#0000 0 6px,#2a150522 6px 7px,#0000 7px 19px,#ffd9a00d 19px 20px),linear-gradient(90deg,#2d190a,#5e3b1c 5%,#6d4623 50%,#50310f);box-shadow:inset 14px 0 18px #0009,-12px 0 30px #000a}
+.cajonera h2{font:700 38px/1 Mano;margin:6px 0 4px}.cajonera h3{font:600 21px/1.1 Oswald;margin:0 0 13px}.cajonera section{margin:20px 0 0;padding:15px 0 22px;border-bottom:9px solid #2c1908;box-shadow:0 2px 0 #a06f3b55}.cajonera p{font:400 17px/1.4 Franklin;margin:0 20px 0 0}.cajonera .pie{margin:22px 20px 14px 0;font-size:15px}
+.tira{display:flex;gap:18px;overflow-x:auto;padding:4px 22px 8px 0;scrollbar-width:none;scroll-snap-type:x proximity}.tira::-webkit-scrollbar{display:none}.tira>*{flex:none;scroll-snap-align:start}.tira .vinilo{width:142px;margin-right:16px}.tira .vinilo b{font-size:16px}.tira .cinta{width:236px}.tira .cinta b{font-size:21px}
+.vhs{width:216px;color:#fff;text-decoration:none;background:linear-gradient(#26262a,#141416);padding:9px 9px 11px;box-shadow:0 7px 13px #000a,inset 0 1px 0 #fff3}.vhs img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.vhs b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.2 Franklin;margin:9px 0 4px}.vhs small{font:400 13.5px/1.2 Franklin;opacity:.86;display:block}
+.mando .ancho{min-width:170px}.cuad details .bot{display:block;margin:12px 0}
+@media(prefers-reduced-motion:reduce){#mio[open]{animation:none}}
+.cajonera .bot{padding:9px 17px 11px;font:700 23px/1 Mano;background:#fff3b0;color:#1d1a10;box-shadow:0 3px 7px #0007;transform:rotate(-1deg)}.tira .cinta small{display:none}
