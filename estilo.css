@@ -88,3 +88,4 @@ dialog{border:0;padding:0;max-width:none;max-height:none;color:inherit}dialog::b
 .mando .ancho{min-width:170px}.cuad details .bot{display:block;margin:12px 0}
 @media(prefers-reduced-motion:reduce){#mio[open]{animation:none}}
 .cajonera .bot{padding:9px 17px 11px;font:700 23px/1 Mano;background:#fff3b0;color:#1d1a10;box-shadow:0 3px 7px #0007;transform:rotate(-1deg)}.tira .cinta small{display:none}
+.cuad select{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid;min-height:44px;margin-left:auto}

@@ -1,5 +1,9 @@
 # Novedades
 
+## 28/12/2026 · Cada enlace, a su sitio
+- Los vídeos se abren en YouTube Morphe. En «Ajustes» puede cambiar a YouTube o al navegador.
+- Los pódcast abren el episodio en Spotify, no la página del programa. Si no se localiza, se abre el programa.
+
 ## 28/12/2026 · Primero, las noticias
 - La aplicación se abre ya de cerca, con una portada casi a todo el ancho. Deslice para pasar a la siguiente: se detiene sola ante cada periódico.
 - El quiosco muestra solo actualidad: prensa, vídeos y pódcast de noticias. El televisor y el transistor cambian de sección.
