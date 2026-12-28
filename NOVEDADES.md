@@ -1,5 +1,12 @@
 # Novedades
 
+## 28/12/2026 · Primero, las noticias
+- La aplicación se abre ya de cerca, con una portada casi a todo el ancho. Deslice para pasar a la siguiente: se detiene sola ante cada periódico.
+- El quiosco muestra solo actualidad: prensa, vídeos y pódcast de noticias. El televisor y el transistor cambian de sección.
+- Sus canales de YouTube y su música quedan en «Lo mío», un cajón cerrado en el lateral derecho.
+- Spotify se conecta y se pone al día solo: artistas más escuchados, los que sigue y sus listas. Los discos abren directamente el disco.
+- Las baldas se ven más nítidas de cerca.
+
 ## 28/12/2026 · Primera versión de la aplicación
 - Un quiosco realista por el que moverse: arrastre, acerque con dos dedos y lea los titulares en los periódicos apilados.
 - Seis secciones. «Más prensa» repone la balda con otros titulares.
