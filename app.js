@@ -61,7 +61,7 @@ function baldas() {
 function escaparate() {
   $('#capa').querySelectorAll('.disco,.peli,.pant,.toca').forEach(e => e.remove());
   const discos = [...(D?.m || []).map(x => [x[0], x[1], x[3], x[4]]), ...(D?.r || []).map(x => [x[0], x[1], x[3], x[4]])];
-  E.disco.forEach((q, i) => { const x = discos[(i % 4) + (2 - Math.floor(i / 4)) * 4]; if (!x) return; const b = sobre(nuevo('button', 'disco'), q, 200, 200); b.append(foto(x[3])); b.setAttribute('aria-label', `${x[2]}: ${x[0]}. Abrir en Spotify`); b.onclick = () => pulsa(b, () => abrir(x[1])); $('#capa').append(b); });
+  E.disco.forEach((q, i) => { const x = discos[(i % 4) + (2 - Math.floor(i / 4)) * 4]; if (!x) return; const b = sobre(nuevo('button', 'disco'), q, 200, 200), sin = nuevo('span', 'sin', x[0]), im = foto(x[3]); im.onerror = () => im.replaceWith(sin); b.append(x[3] ? im : sin); b.setAttribute('aria-label', `${x[2]}: ${x[0]}. Abrir en Spotify`); b.onclick = () => pulsa(b, () => abrir(x[1])); $('#capa').append(b); });
   const v = D?.y || []; E.peli.forEach((q, i) => { const x = v[i + 1]; if (!x) return; const b = sobre(nuevo('button', 'peli'), q, 300, 169); b.append(foto(mini(x[1]) + 'mqdefault.jpg'), nuevo('b', '', x[0])); b.setAttribute('aria-label', `Vídeo de ${x[3]}: ${x[0]}. Abrir en YouTube`); b.onclick = () => pulsa(b, () => abrir(x[1])); $('#capa').append(b); });
   const p = sobre(nuevo('div', 'pant'), E.tele[0], 400, 300), v0 = v[0] || D?.w?.espana?.v?.[0]; if (v0) p.append(foto(mini(v0[1]) + 'hqdefault.jpg')); $('#capa').append(p);
   for (const [n, c, f, l] of [['tele', [78.4, 17.5, 90.4, 39], tele, 'Televisor: vídeos'], ['radio', [53.4, 36.5, 61.6, 49.8], radio, 'Transistor: música y pódcast']]) { const b = nuevo('button', 'toca'); b.style.cssText = `left:${c[0]}%;top:${c[1]}%;width:${c[2] - c[0]}%;height:${c[3] - c[1]}%`; b.setAttribute('aria-label', l); b.onclick = () => { if (!movido) f(); }; $('#capa').append(b); }
@@ -86,7 +86,7 @@ const zona = n => { const k = SEC.findIndex(s => s[0] === n), b = Math.floor(k /
 function irA(n) { destino = n; if (n === 'todo') return vuela({ s: minimo(), x: (innerWidth - W * minimo()) / 2, y: (innerHeight - H * minimo()) / 2 }); const z = zona(n), noticia = SEC.some(s => s[0] === n), s = noticia ? Math.min(Math.max(innerWidth * .46 / HOJA, 0), innerWidth > 800 ? innerWidth * .9 / (z[2] - z[0]) : 9, libre() / (z[3] - z[1])) : Math.min(innerWidth * .94 / (z[2] - z[0]), libre() / (z[3] - z[1]) * .94); vuela(encuadra(z, s, noticia && innerWidth <= 800)); }
 // Un toque lejos acerca; un toque cerca abre
 function pulsa(e, f) { if (movido) return; const r = e.getBoundingClientRect(); if (r.width >= Math.min(150, innerWidth * .36)) return f(); const s = Math.max(vista.s * 1.4, innerWidth * (innerWidth > 800 ? .2 : .6) / (r.width / vista.s)), cx = (r.left + r.width / 2 - vista.x) / vista.s, cy = (r.top + r.height / 2 - vista.y) / vista.s; vuela({ s, x: innerWidth / 2 - cx * s, y: libre() / 2 - cy * s }, 600); }
-let vel = [0, 0], ult = 0, ini, sep0;
+let tecla = '', vel = [0, 0], ult = 0, ini, sep0;
 calle.addEventListener('pointerdown', e => { cancelAnimationFrame(anima); dedos.set(e.pointerId, [e.clientX, e.clientY]); if (dedos.size === 1) { movido = false; ini = [e.clientX, e.clientY]; vel = [0, 0]; } sep0 = 0; });
 addEventListener('pointermove', e => {
   const p = dedos.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
@@ -96,8 +96,9 @@ addEventListener('pointermove', e => {
 const suelta = e => { if (!dedos.delete(e.pointerId)) return; sep0 = 0; if (dedos.size) return; calle.classList.remove('arrastra'); if (movido && !quieto && performance.now() - ult < 60) { let t = performance.now(); (function sigue(n) { const dt = Math.min(40, n - t); t = n; vista.x += vel[0] * dt; vista.y += vel[1] * dt; vel = vel.map(v => v * .94 ** (dt / 16)); pinta(); mueve(); if (Math.hypot(...vel) > .02) anima = requestAnimationFrame(sigue); })(t); } setTimeout(() => { movido = false; }, 30); };
 addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
 calle.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anima); escala(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX, e.clientY); }, { passive: false });
-calle.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; calle.scrollTo(0, 0); const r = e.target.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight - 80) { const cx = (r.left + r.width / 2 - vista.x) / vista.s, cy = (r.top + r.height / 2 - vista.y) / vista.s; vuela({ s: vista.s, x: innerWidth / 2 - cx * vista.s, y: innerHeight / 2 - cy * vista.s }, 300); } });
+calle.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible') || tecla !== 'Tab') return; calle.scrollTo(0, 0); const r = e.target.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight - 80) { const cx = (r.left + r.width / 2 - vista.x) / vista.s, cy = (r.top + r.height / 2 - vista.y) / vista.s; vuela({ s: vista.s, x: innerWidth / 2 - cx * vista.s, y: innerHeight / 2 - cy * vista.s }, 300); } });
 calle.addEventListener('scroll', () => calle.scrollTo(0, 0));
+addEventListener('keydown', e => { tecla = e.key; }, true);
 addEventListener('keydown', e => { if ($('dialog[open]')) return; const k = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[e.key]; if (k) { vuela({ s: vista.s, x: vista.x + k[0], y: vista.y + k[1] }, 200); e.preventDefault(); } else if (e.key === '+' || e.key === '-') escala(e.key === '+' ? 1.25 : .8, innerWidth / 2, innerHeight / 2); });
 addEventListener('resize', pinta);
 
