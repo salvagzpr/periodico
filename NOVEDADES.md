@@ -1,5 +1,9 @@
 # Novedades
 
+## 30/12/2026 · Apertura inmediata
+- Se abre al instante con lo guardado en el móvil, también con mala cobertura.
+- Los cambios nuevos se descargan por detrás y se ven en la siguiente apertura.
+
 ## 28/12/2026 · Cada enlace, a su sitio
 - Los vídeos se abren en YouTube Morphe. En «Ajustes» puede cambiar a YouTube o al navegador.
 - Los pódcast abren el episodio en Spotify, no la página del programa. Si no se localiza, se abre el programa.
